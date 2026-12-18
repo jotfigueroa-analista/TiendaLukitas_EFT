@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.lukitas.controller.FiltroController" spacing="10">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <HBox spacing="8">
+        <Button text="Stock" onAction="#irStock"/>
+        <Button text="Agregar camiseta" onAction="#irAgregar"/>
+        <Button text="Filtrar" disable="true"/>
+    </HBox>
+
+    <Label text="Tienda Lukitas — Filtrar camisetas" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10">
+        <Label text="Tipo:"/>
+        <ComboBox fx:id="cbTipo" prefWidth="140"/>
+        <Label text="Talla:"/>
+        <ComboBox fx:id="cbTalla" prefWidth="110"/>
+        <Label text="Equipo:"/>
+        <TextField fx:id="txtEquipo" promptText="Buscar..." prefWidth="160"/>
+        <CheckBox fx:id="chkDisponibles" text="Solo disponibles (stock &gt; 1)"/>
+        <Button text="Filtrar" onAction="#filtrar" style="-fx-font-weight: bold;"/>
+        <Button text="Limpiar filtros" onAction="#limpiarFiltros"/>
+    </HBox>
+
+    <TableView fx:id="tablaCamisetas" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="130"/>
+            <TableColumn fx:id="colEquipo" text="Equipo" prefWidth="250"/>
+            <TableColumn fx:id="colTalla" text="Talla" prefWidth="90"/>
+            <TableColumn fx:id="colPrecio" text="Precio" prefWidth="120"/>
+            <TableColumn fx:id="colStock" text="Stock" prefWidth="90"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="30">
+        <Label fx:id="lblModelos" text="Modelos: 0" style="-fx-font-weight: bold;"/>
+        <Label fx:id="lblUnidades" text="Unidades en stock: 0" style="-fx-font-weight: bold;"/>
+        <Label fx:id="lblValor" text="Valor del stock: $0" style="-fx-font-weight: bold;"/>
+    </HBox>
+    <Label fx:id="lblPorTipo"/>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true"/>
+</VBox>

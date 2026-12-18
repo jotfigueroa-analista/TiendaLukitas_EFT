@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.lukitas.controller.StockController" spacing="10">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <HBox spacing="8">
+        <Button text="Stock" disable="true"/>
+        <Button text="Agregar camiseta" onAction="#irAgregar"/>
+        <Button text="Filtrar" onAction="#irFiltro"/>
+    </HBox>
+
+    <Label text="Tienda Lukitas — Stock" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="12" VBox.vgrow="ALWAYS">
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Camisetas en stock" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="tablaCamisetas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="70"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="95"/>
+                    <TableColumn fx:id="colEquipo" text="Equipo" prefWidth="130"/>
+                    <TableColumn fx:id="colTalla" text="Talla" prefWidth="65"/>
+                    <TableColumn fx:id="colPrecio" text="Precio" prefWidth="80"/>
+                    <TableColumn fx:id="colStock" text="Stock" prefWidth="55"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="85"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#editar"/>
+                <Button text="Eliminar" onAction="#eliminar"/>
+                <Button text="Recargar" onAction="#recargar"/>
+            </HBox>
+        </VBox>
+
+        <Separator orientation="VERTICAL"/>
+
+        <VBox spacing="8" prefWidth="430">
+            <Label text="Carrito de compra" style="-fx-font-weight: bold;"/>
+            <HBox spacing="8">
+                <Label text="Cantidad:"/>
+                <Spinner fx:id="spCantidad" prefWidth="80" editable="true"/>
+                <Button text="Agregar al carrito" onAction="#agregarAlCarrito"/>
+            </HBox>
+            <TableView fx:id="tablaCarrito" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCarCodigo" text="Código" prefWidth="65"/>
+                    <TableColumn fx:id="colCarTipo" text="Tipo" prefWidth="90"/>
+                    <TableColumn fx:id="colCarEquipo" text="Equipo" prefWidth="90"/>
+                    <TableColumn fx:id="colCarTalla" text="Talla" prefWidth="55"/>
+                    <TableColumn fx:id="colCarCantidad" text="Cant." prefWidth="45"/>
+                    <TableColumn fx:id="colCarSubtotal" text="Subtotal" prefWidth="75"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Quitar" onAction="#quitarDelCarrito"/>
+                <Button text="Vaciar carrito" onAction="#vaciarCarrito"/>
+            </HBox>
+            <Label fx:id="lblSubtotal" text="Subtotal: $0"/>
+            <Label fx:id="lblDescuento" text="Descuento (0%): $0"/>
+            <Label fx:id="lblTotal" text="Total: $0" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblAvisoMezcla" style="-fx-text-fill: #b35900;"/>
+            <Button text="Confirmar compra" onAction="#confirmarCompra" style="-fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true"/>
+</VBox>
